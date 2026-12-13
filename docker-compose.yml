@@ -8,9 +8,9 @@ services:
       context: .
       network: host
       args:
-        HTTP_PROXY: http://127.0.0.1:8118
-        HTTPS_PROXY: http://127.0.0.1:8118
-        NO_PROXY: repos.um.ac.ir,.um.ac.ir
+        #        HTTP_PROXY: http://127.0.0.1:8118
+        #        HTTPS_PROXY: http://127.0.0.1:8118
+        #        NO_PROXY: repos.um.ac.ir,.um.ac.ir
 
     env_file: .env
     restart: unless-stopped
