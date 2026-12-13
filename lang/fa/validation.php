@@ -1,0 +1,26 @@
+<?php
+return [
+ 'required'=>'وارد کردن :attribute الزامی است.',
+ 'required_if'=>'وارد کردن :attribute در این حالت الزامی است.',
+ 'string'=>'مقدار :attribute باید متن باشد.',
+ 'integer'=>'مقدار :attribute باید عدد صحیح باشد.',
+ 'boolean'=>'مقدار :attribute معتبر نیست.',
+ 'array'=>'ساختار :attribute معتبر نیست.',
+ 'in'=>'گزینه انتخاب‌شده برای :attribute معتبر نیست.',
+ 'exists'=>':attribute انتخاب‌شده معتبر، فعال یا متناسب با نقش موردنظر نیست.',
+ 'unique'=>'مقدار :attribute قبلاً ثبت شده است.',
+ 'distinct'=>'مقادیر تکراری در :attribute مجاز نیستند.',
+ 'prohibited'=>'فیلد :attribute برای این فرم مجاز نیست.',
+ 'different'=>':attribute و :other باید متفاوت باشند.',
+ 'regex'=>'قالب :attribute معتبر نیست.',
+ 'email'=>'نشانی ایمیل معتبر نیست.',
+ 'date_format'=>'قالب تاریخ :attribute معتبر نیست.',
+ 'after_or_equal'=>'تاریخ :attribute باید برابر یا بعد از :date باشد.',
+ 'file'=>'فایل انتخاب‌شده معتبر نیست.',
+ 'mimes'=>'نوع فایل مجاز نیست.',
+ 'min'=>['numeric'=>':attribute نباید کمتر از :min باشد.','string'=>':attribute باید حداقل :min نویسه داشته باشد.','array'=>'حداقل :min گزینه برای :attribute انتخاب کنید.','file'=>'حجم فایل کمتر از مقدار مجاز است.'],
+ 'max'=>['numeric'=>':attribute نباید بیشتر از :max باشد.','string'=>':attribute نباید بیش از :max نویسه باشد.','array'=>'حداکثر :max گزینه برای :attribute مجاز است.','file'=>'حجم فایل بیشتر از مقدار مجاز است.'],
+ 'attributes'=>[
+  'name'=>'نام','active'=>'وضعیت فعالیت','code'=>'کد','entity_type'=>'نوع هویت','entity_scope'=>'نوع هویت مجاز','roles'=>'نقش‌ها','roles.*'=>'نقش عملیاتی','position'=>'ترتیب مرحله','department_id'=>'واحد','description'=>'توضیحات','semantic'=>'ماهیت وضعیت','color'=>'رنگ','priority_value'=>'مقدار اولویت','sort_rank'=>'ترتیب اهمیت','stages'=>'مراحل الگو','stages.*.id'=>'مرحله تولید','stages.*.position'=>'ترتیب مرحله الگو','stages.*.weight'=>'وزن مرحله','stages.*.department_id'=>'واحد مرحله','stages.*.dependencies.*'=>'پیش‌نیاز','work_type_id'=>'نوع کار','device_type_id'=>'نوع دستگاه','workflow_template_id'=>'الگوی گردش کار','manager_id'=>'مسئول پروژه','manufacturer_id'=>'سازنده','supplier_ids'=>'فروشندگان','supplier_ids.*'=>'فروشنده','contract_id'=>'قرارداد','priority'=>'اولویت','status'=>'وضعیت','email'=>'ایمیل','password'=>'رمز عبور','role'=>'نقش کاربری','source_id'=>'هویت مبدأ','target_id'=>'هویت مقصد','operation_type_id'=>'نوع عملیات','started_on'=>'تاریخ شروع','finished_on'=>'تاریخ پایان','kind'=>'نوع شخص','table'=>'گروه',
+ ],
+];

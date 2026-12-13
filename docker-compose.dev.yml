@@ -1,0 +1,12 @@
+# Explicit development override: docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+services:
+  app:
+    image: ${NMC_DEV_IMAGE:-nmc-production-app}
+    volumes:
+      - ./app:/app/app:ro
+      - ./routes:/app/routes:ro
+      - ./resources:/app/resources:ro
+      - ./public:/app/public:ro
+      - ./config:/app/config:ro
+      - ./database:/app/database:ro
+      - ./tests:/app/tests:ro

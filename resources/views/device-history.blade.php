@@ -1,0 +1,6 @@
+<div class="panel history-panel"><div class="history-title"><h2>سوابق تغییرات</h2><span class="muted">آخرین {{$history->count()}} رویداد (حداکثر ۵۰)</span></div>
+<div class="audit-timeline">@forelse($history as $h)
+@php($changes=\App\Services\AuditPresentation::changes($h->before_data,$h->after_data))
+<details class="audit-event"><summary><span class="audit-dot" aria-hidden="true"></span><strong>{{\App\Services\AuditPresentation::ACTIONS[$h->action]??$h->action}}</strong><span class="audit-actor">{{$h->actor_name??($h->user_id?'کاربر #'.$h->user_id:'سیستم')}}</span><time datetime="{{$h->created_at}}">{{\App\Services\Dates::show($h->created_at)}} <span dir="ltr">{{substr($h->created_at,11,5)}}</span></time><small>{{$changes?count($changes).' تغییر':'رویداد'}}</small></summary>
+@if($changes)<div class="audit-table"><table><thead><tr><th>عنوان</th><th>مقدار قبلی</th><th>مقدار جدید</th></tr></thead><tbody>@foreach($changes as $change)<tr><th>{{$change['label']}}</th><td>{{$change['before']}}</td><td>{{$change['after']}}</td></tr>@endforeach</tbody></table></div>@else<p class="muted">برای این رویداد جزئیات فیلدها ثبت نشده است.</p>@endif</details>
+@empty<p class="muted">هنوز رویدادی ثبت نشده است.</p>@endforelse</div></div>

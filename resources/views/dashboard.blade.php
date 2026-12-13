@@ -1,0 +1,7 @@
+@extends('layout')
+@section('content')
+<div class="actions"><div style="flex:1"><h1>داشبورد مدیریت تولید</h1><p class="muted">نمای زنده اطلاعات قابل دسترسی شما · {{\App\Services\Dates::show(today())}}</p></div><a class="btn" href="/devices">کنترل دستگاه‌ها ←</a></div>
+<div class="stats">@foreach([['دستگاه‌های جاری',$current,'#38bdf8','/devices'],['دستگاه‌های ساخته‌شده',$completed,'#34d399','/devices?view=completed'],['بایگانی‌شده',$archived,'#a78bfa','/devices?archive=1'],['دارای تأخیر',$late,'#f87171','/devices?view=late']] as [$label,$value,$color,$url])<div class="stat" style="border-top-color:{{$color}}"><span>{{$label}}</span><b style="color:{{$color}}">{{number_format($value)}}</b><a href="{{$url}}">مشاهده فهرست</a></div>@endforeach</div>
+<p class="muted dashboard-note">دستگاه‌های ساخته‌شده شامل همه دستگاه‌های تکمیل‌شده (از جمله بایگانی‌شده) است. دستگاه‌های دارای تأخیر زیرمجموعه دستگاه‌های جاری هستند.</p>
+<div class="chart-grid">@foreach($charts as $title=>$chart)<section class="panel compact"><h2>{{$title}}</h2>@php($max=max(1,$chart->max('total')??0))@forelse($chart as $bar)<div class="chart-row"><span>{{$bar->label}}</span><div class="chart-track" role="img" aria-label="{{$bar->label}}: {{$bar->total}}"><div class="chart-fill" style="width:{{100*$bar->total/$max}}%"></div></div><strong>{{$bar->total}}</strong></div>@empty<p class="muted">هنوز داده‌ای برای نمایش وجود ندارد.</p>@endforelse<small class="muted">تعداد رکوردها؛ حداکثر ده گروه در نمودارهای دستگاه</small></section>@endforeach</div>
+@endsection
